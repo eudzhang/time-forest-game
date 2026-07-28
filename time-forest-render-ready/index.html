@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030215" />
+    <meta name="description" content="时光森林 3D 网页游戏" />
+    <title>时光森林</title>
+    <link rel="stylesheet" crossorigin href="/assets/index-gAivrgOd.css" />
+    <script type="module" crossorigin src="/assets/index-DNRtsFvA.js"></script>
+  </head>
+  <body>
+    <main id="app" aria-label="时光森林游戏"></main>
+
+    <div id="combat-vignette" class="combat-vignette"></div>
+    <div id="combat-flash" class="combat-flash"></div>
+
+    <section id="start-screen" class="screen start-screen" aria-label="游戏开始界面">
+      <div id="loading-panel" class="loading-panel">
+        <button id="enter-button" class="entry-stage" type="button" disabled aria-label="游戏加载中">
+          <div class="loading-progress">
+            <div id="loading-number" class="loading-number">0%</div>
+            <div class="loading-track" aria-hidden="true">
+              <div class="loading-fill"></div>
+              <i class="loading-star">✦</i>
+            </div>
+            <small id="loading-title">正在进入星光森林</small>
+            <small id="loading-hint">请戴上耳机，听见森林的方向</small>
+          </div>
+          <div class="entry-ready">
+            <span>DOUWA FOREST ADVENTURE</span>
+            <h1>星光森林</h1>
+            <strong>点击进入</strong>
+          </div>
+        </button>
+      </div>
+
+      <div id="briefing-panel" class="briefing-panel is-hidden">
+        <div class="briefing-brand">DOUWA <span>✦</span> FOREST ADVENTURE</div>
+        <div class="dialogue-card">
+          <div class="speaker-row">
+            <span class="speaker-dot">豆</span>
+            <strong id="briefing-speaker">豆娃</strong>
+            <small>FOREST MESSAGE</small>
+          </div>
+          <p id="briefing-message"></p>
+          <span id="briefing-objective" class="briefing-objective"></span>
+          <button id="confirm-briefing" class="briefing-confirm" type="button" disabled>
+            <span>我知道了，出发！</span>
+            <b>→</b>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="hud" class="hud is-hidden" aria-label="游戏控制界面">
+      <div class="quest-card">
+        <span class="quest-icon">✦</span>
+        <div>
+          <small id="quest-kicker">当前任务</small>
+          <strong id="quest-label">寻找星光果</strong>
+        </div>
+        <span id="quest-count" class="quest-count">0/4</span>
+      </div>
+
+      <div id="coin-wallet" class="coin-wallet">
+        <img src="/assets/box-coin.png" alt="盒币" />
+        <div>
+          <small>盒币</small>
+          <strong id="coin-count">0</strong>
+        </div>
+      </div>
+
+      <button id="sound-button" class="round-button" type="button" aria-label="关闭声音">♪</button>
+      <button id="cycle-button" class="round-button cycle-button" type="button" aria-label="关闭音乐">♫</button>
+
+      <div id="combat-hud" class="combat-hud is-hidden">
+        <div class="health-card player-health">
+          <span>豆娃</span>
+          <div><i id="player-health-bar"></i></div>
+          <b id="player-health-text">100</b>
+        </div>
+        <div class="health-card guardian-health">
+          <span id="opponent-name">守护精灵</span>
+          <div><i id="guardian-health-bar"></i></div>
+          <b id="guardian-health-text">100</b>
+        </div>
+      </div>
+
+      <div id="prompt" class="prompt">移动摇杆探索森林</div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="guardian-guide" class="guardian-guide is-hidden" aria-hidden="true">
+        <i>➤</i>
+        <span>守护精灵方向</span>
+      </div>
+
+      <div id="joystick" class="joystick" aria-label="移动摇杆">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+
+      <button id="action-button" class="action-button" type="button">
+        <span id="action-icon">⚡</span>
+        <small id="action-label">冲刺</small>
+      </button>
+    </section>
+
+    <section id="guardian-dialog" class="screen guardian-dialog is-hidden" aria-label="角色对话">
+      <div class="guardian-dialog-card">
+        <div class="speaker-row">
+          <span id="dialog-avatar" class="guardian-avatar">灵</span>
+          <strong id="guardian-speaker">星光守护精灵</strong>
+          <small id="dialog-kicker">领域警告</small>
+        </div>
+        <p id="guardian-message"></p>
+        <div class="guardian-actions">
+          <button id="guardian-leave" type="button">离开</button>
+          <button id="guardian-fight" class="fight-button" type="button">接受挑战</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reward-modal" class="screen reward-modal is-hidden" aria-label="任务奖励">
+      <div class="reward-card">
+        <div class="reward-shine" aria-hidden="true"></div>
+        <div class="reward-badge">🎁</div>
+        <p class="eyebrow">FOREST REWARD</p>
+        <h2>任务完成</h2>
+        <p>你已找齐星光果，并开启了森林里的神秘宝箱。</p>
+        <div class="coupon">
+          <span>本次冒险奖励</span>
+          <strong>神秘森林礼物</strong>
+          <small>奖励已存入你的冒险记录</small>
+        </div>
+        <button id="claim-button" class="primary-button" type="button">
+          <span>收下奖励</span>
+          <b>✓</b>
+        </button>
+        <button id="replay-button" class="text-button" type="button">再玩一次</button>
+      </div>
+    </section>
+
+    <div class="rotate-hint">请将手机旋转为竖屏体验</div>
+  </body>
+</html>
